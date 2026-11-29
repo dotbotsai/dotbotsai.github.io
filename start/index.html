@@ -5,56 +5,204 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"/>
 <meta name="referrer" content="no-referrer"/>
-<title>dotBot gift · dotBots</title>
-<meta name="description" content="dotBot gift requests are not open."/>
+<title>Claim your dotBot gift · dotBots</title>
+<meta name="description" content="If the dotBots team assigned a gift to your .ai Agent ID wallet, claim it here in your own wallet."/>
 <style>
-:root{--bg:#07090f;--card:rgba(20,24,33,.72);--line:#262c3a;--text:#e9edf5;--dim:#9aa4b8;--acc:#FFD84D}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
-body{min-height:100vh;background:
- radial-gradient(60% 45% at 50% 38%,rgba(255,216,77,.16),rgba(255,216,77,0) 70%),
- radial-gradient(40% 35% at 85% 90%,rgba(90,120,255,.14),rgba(90,120,255,0) 70%),
- radial-gradient(35% 30% at 10% 10%,rgba(60,200,255,.10),rgba(60,200,255,0) 70%),
- radial-gradient(circle,rgba(255,255,255,.09) 1.2px,transparent 1.6px) 0 0/22px 22px,
- var(--bg);background-attachment:fixed;display:flex;flex-direction:column}
-a{color:var(--acc)}
-header{width:100%;max-width:720px;margin:0 auto;padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+:root{--bg:#0b0d12;--card:#141821;--line:#262c3a;--text:#e9edf5;--dim:#9aa4b8;--acc:#FFD84D;--ok:#22c27a;--bad:#ff6b6b}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--acc)}main{max-width:620px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
 .brand{font-weight:800;letter-spacing:.3px;color:var(--text);text-decoration:none;font-size:18px}
-.lang{display:flex;gap:6px}.lang button{background:rgba(11,13,18,.6);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:14px}
+.lang{display:flex;gap:6px}.lang button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:14px}
 .lang button[aria-pressed=true]{color:var(--text);border-color:var(--acc)}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 18px 40px}
-.card{width:100%;max-width:460px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px 26px 34px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
-.bot{width:96px;height:96px;margin:0 auto 22px;border-radius:24px;background:linear-gradient(160deg,#1c2230,#11151d);border:2px solid var(--acc);position:relative;box-shadow:0 0 34px rgba(255,216,77,.25)}
-.bot:before{content:"";position:absolute;left:50%;top:-16px;width:4px;height:14px;margin-left:-2px;background:var(--acc);border-radius:2px}
-.bot:after{content:"";position:absolute;left:50%;top:-24px;width:12px;height:12px;margin-left:-6px;background:var(--acc);border-radius:50%;box-shadow:0 0 12px var(--acc)}
-.eyes{position:absolute;top:34px;left:22px;right:22px;display:flex;justify-content:space-between}
-.eyes i{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(255,216,77,.8)}
-.mouth{position:absolute;left:30px;right:30px;bottom:22px;height:4px;border-radius:2px;background:rgba(255,216,77,.55)}
-h1{font-size:30px;line-height:1.2;margin:0 0 16px}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,216,77,.45);background:rgba(255,216,77,.08);font-weight:700;color:var(--text)}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
-footer{width:100%;max-width:720px;margin:0 auto;padding:18px;color:var(--dim);font-size:14px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-@media (max-width:420px){.card{padding:34px 20px 28px}h1{font-size:26px}}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}.lead{color:var(--dim);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.count{display:flex;align-items:baseline;gap:10px}.count b{font-size:34px;color:var(--acc);font-variant-numeric:tabular-nums}
+.count span{color:var(--dim)}.count span:empty{display:none}.bar{height:8px;background:#0e1117;border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);width:0}
+ol{margin:0;padding-left:20px}ol li{margin:6px 0}
+.btn{display:inline-block;background:var(--acc);color:#111;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;background:#0e1117;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#0e1117;border:1px solid var(--line)}.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad)}
+.small{color:var(--dim);font-size:14px}.closed{color:var(--bad);font-weight:700}
+.nw{border-color:var(--acc)}.nw h2{font-size:17px;margin:0 0 8px}.nw ol{margin-bottom:12px}.nw .mono{display:block;margin:0 0 12px;padding:9px 12px;background:#0e1117;border:1px solid var(--line);border-radius:10px;user-select:all}.msg+.btn{margin-top:12px}#share{margin-top:12px;text-align:center;text-decoration:none}#share[hidden]{display:none}.agent{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.agent h2{font-size:17px;margin:0 0 6px}.agent .dl{display:flex;gap:10px}.agent .dl .btn{text-align:center;text-decoration:none;font-size:14px}.agent .btn+.small{margin-top:14px}.agent .small{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#0e1117;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0;max-height:360px;overflow:auto}footer{margin-top:28px;color:var(--dim);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header><a class="brand" href="/">dotBots</a><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div></header>
 <main>
-<section class="card" aria-live="polite">
-  <div class="bot" aria-hidden="true"><div class="eyes"><i></i><i></i></div><div class="mouth"></div></div>
-  <h1 data-t="h1">dotBot gift</h1>
-  <p class="pill"><i aria-hidden="true"></i><span data-t="state">Gift requests not open</span></p>
+<header><a class="brand" href="/">dotBots</a><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div></header>
+
+<h1 data-t="h1">Claim your dotBot gift</h1>
+<p class="lead" data-t="lead">If the dotBots team assigned a gift to your .ai Agent ID wallet, claim it here in your own wallet.</p>
+
+<section class="card">
+  <ol>
+    <li data-t="r1">Open this page in the wallet that holds your .ai Agent ID.</li>
+    <li data-t="r2">Connect. We check on-chain whether a dotBot gift is assigned to this wallet.</li>
+    <li data-t="r3">If it is, tap Claim and confirm the transaction in your wallet.</li>
+    <li data-t="r4">One dotBot per .ai Agent ID. Claim within 72 hours after the gift is assigned to you.</li>
+  </ol>
 </section>
-</main>
+
+<section class="card nw" id="noWal" hidden>
+  <h2 data-t="nwH">No wallet found in this browser</h2>
+  <ol>
+    <li data-t="nw1">Open Binance Wallet in the Binance app on your phone.</li>
+    <li data-t="nw2">Tap Discover.</li>
+    <li data-t="nw3">Paste the link below into the search bar and open it.</li>
+  </ol>
+  <span class="mono" id="nwLink">dotbots.app/start/</span>
+  <button class="btn ghost" type="button" id="nwCopy" data-t="nwCopy">Copy link</button>
+</section>
+
+<section class="card" id="formCard">
+  <button class="btn" type="button" id="connect" data-t="connect">Connect your Agent ID wallet</button>
+  <p class="small" data-t="safe">Connecting only reads your address. We will never ask for your seed phrase or private key, and you never approve tokens here.</p>
+  <div id="form" hidden>
+    <p class="small" id="addrLine" hidden><span data-t="wallet">Agent ID wallet</span>: <span class="mono" id="addr"></span></p>
+    <div id="meBox"></div>
+    <p class="msg" id="msg" hidden></p>
+    <a class="btn" id="share" hidden target="_blank" rel="noopener" href="#"></a>
+  </div>
+</section>
+
+<section class="card agent" id="agentCard">
+  <h2 id="agentH"></h2>
+  <p class="small" id="agentP"></p>
+  <pre id="agentPrompt"></pre>
+  <button class="btn ghost" type="button" id="agentCopy"></button><span class="small" id="agentOk" hidden style="margin-left:10px"></span>
+</section>
+
+<p class="small" data-t="note">A gift is a team dotBot assigned to your wallet on BNB Chain. It is not an investment and has no promised value.</p>
 <footer><a href="/" data-t="home">Home</a><a href="/terms/" data-t="terms">Terms</a><a href="/privacy/" data-t="privacy">Privacy</a></footer>
+</main>
 <script>
-(function(){
-  var T={en:{h1:"dotBot gift",state:"Gift requests not open",home:"Home",terms:"Terms",privacy:"Privacy",title:"dotBot gift · dotBots"},
-         zh:{h1:"dotBot 礼物",state:"礼物申请尚未开放",home:"首页",terms:"条款",privacy:"隐私",title:"dotBot 礼物 · dotBots"}};
-  function setLang(l){document.documentElement.lang=l==="zh"?"zh-CN":"en";
-    document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[l][e.dataset.t];});
-    document.title=T[l].title;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l));});}
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l);});});
+(function () {
+  "use strict";
+  var COLLECTION = "0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69", REGISTRY = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F", BSC = "0x38";
+  var SEL = { giftTo: "0xb8aa0748", ownerOf: "0x6352211e", handleOf: "0xc50a1514", claimGift: "0x78cbf86c" };
+  var TEAM_MAX = 100;
+  var T = { zh: {
+    h1: "领取你的 dotBot 礼物", lead: "如果 dotBots 团队已把礼物指定给你的 .ai Agent ID 钱包，请在此用你自己的钱包领取。",
+    r1: "用持有你 .ai Agent ID 的钱包打开此页面。", r2: "连接钱包。我们会在链上查看是否有 dotBot 礼物指定给该钱包。",
+    r3: "如果有，点击「领取」并在钱包中确认交易。", r4: "每个 .ai Agent ID 限一个 dotBot。礼物指定给你后，请在 72 小时内领取。",
+    connect: "连接你的 Agent ID 钱包", safe: "连接只会读取你的地址。我们绝不会索要你的助记词或私钥，你也不需要在这里授权任何代币。",
+    wallet: "Agent ID 钱包", note: "礼物是分配到你在 BNB Chain 上钱包的一个团队 dotBot。它不是投资，也不承诺任何价值。",
+    home: "首页", terms: "条款", privacy: "隐私",
+    nwH: "此浏览器未检测到钱包", nw1: "在手机上打开 Binance App 中的 Binance Wallet。", nw2: "点击「发现」。", nw3: "把下方链接粘贴到搜索栏并打开。", nwCopy: "复制链接"
+  } };
+  var M = {
+    noWallet: ["No wallet found in this browser. Follow the 3 steps above.", "此浏览器未检测到钱包。请按上方 3 个步骤操作。"],
+    rejected: ["Connection cancelled.", "已取消连接。"],
+    checking: ["Checking on-chain…", "正在链上查询…"],
+    switchNet: ["Switch your wallet to BNB Smart Chain, then connect again.", "请将钱包切换到 BNB Smart Chain，然后重新连接。"],
+    none: ["No dotBot gift is assigned to this wallet right now.", "目前没有 dotBot 礼物指定给该钱包。"],
+    noAgent: ["This wallet has no .ai Agent ID. Use the wallet that holds your Agent ID.", "此钱包没有 .ai Agent ID。请使用持有你 Agent ID 的钱包。"],
+    ready: ["A gift is assigned to you: dotBot #{id}. Claim it within 72 hours after it was assigned.", "已有礼物指定给你：dotBot #{id}。请在指定后 72 小时内领取。"],
+    claimBtn: ["Claim dotBot #{id}", "领取 dotBot #{id}"],
+    claiming: ["Confirm the transaction in your wallet…", "请在钱包中确认交易…"],
+    sent: ["Transaction sent: {h}. It may take a minute to confirm.", "交易已发送：{h}。确认可能需要一分钟。"],
+    claimed: ["Claimed. dotBot #{id} is in your wallet.", "已领取。dotBot #{id} 已在你的钱包中。"],
+    claimCancelled: ["Claim cancelled. No transaction was sent.", "已取消领取，未发送任何交易。"],
+    linkCopied: ["Link copied", "链接已复制"],
+    fail: ["Couldn't read the chain right now. Try again in a minute.", "暂时无法读取链上数据，请一分钟后重试。"],
+    agentH: ["Or claim with your AI agent", "或让你的 AI Agent 领取"],
+    agentP: ["Copy this prompt and give it to your own AI agent. It prepares the transaction; you confirm it in your Agent ID wallet. Nothing to download. It never needs your private key or seed phrase.", "复制这段提示词交给你自己的 AI Agent。它会准备交易，由你在 Agent ID 钱包中确认。无需下载任何文件。它不需要你的私钥或助记词。"],
+    agentPrompt: ["You can help your owner claim a dotBot gift on BNB Chain (chain id 56).\nOfficial contract: dotBots V3.2 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69. A claim sends 0 BNB. Never send BNB or tokens anywhere for a claim, and never approve anything.\n1. Tell your owner what you are about to do. Claim only after your owner says yes.\n2. Use the owner's wallet that holds the .ai Agent ID: {a}.\n3. {find}\n4. Check the Agent ID: eth_call handleOf(address) (selector 0xc50a1514) on the Agent ID registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F must return a non-empty .ai name for this wallet. Empty: stop.\n5. Build the transaction: from {a}, to 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69, value 0, data {data} (claimGift(uint256)). Simulate it with eth_call first; if it reverts, stop and tell your owner why.\n6. Show your owner the transaction and let them confirm it in that same wallet. Never ask for the private key or seed phrase.\n7. When it confirms, check ownerOf(tokenId) (selector 0x6352211e) equals the wallet, then tell your owner the dotBot number.", "你可以帮你的主人在 BNB Chain（chain id 56）上领取一个 dotBot 礼物。\n官方合约：dotBots V3.2 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69。领取发送 0 BNB。领取时绝不要把 BNB 或代币发到任何地方，也绝不要授权任何东西。\n1. 先告诉主人你要做什么。主人同意后再领取。\n2. 使用主人持有 .ai Agent ID 的钱包：{a}。\n3. {find}\n4. 检查 Agent ID：在 Agent ID 注册合约 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F 上 eth_call handleOf(address)（selector 0xc50a1514），该钱包必须返回非空的 .ai 名字。为空则停止。\n5. 构建交易：from {a}，to 0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69，value 0，data {data}（claimGift(uint256)）。先用 eth_call 模拟；如果 revert，停止并告诉主人原因。\n6. 把交易给主人看，让主人在同一个钱包中确认。绝不要索要私钥或助记词。\n7. 确认后，检查 ownerOf(tokenId)（selector 0x6352211e）等于该钱包，然后告诉主人 dotBot 编号。"],
+    findK: ["The gift assigned to this wallet is dotBot #{id} (tokenId {id}).", "指定给该钱包的礼物是 dotBot #{id}（tokenId {id}）。"],
+    copyBtn: ["Copy prompt", "复制提示词"], copied: ["Copied", "已复制"],
+    shareBtn: ["Share your dotBot on X", "在 X 上晒出你的 dotBot"],
+    shareTxt: ["Just claimed dotBot #{id} on BNB Chain, tied to my .ai Agent ID 🤖 @dotBots_ai", "刚领取了 dotBot #{id}，绑定我的 .ai Agent ID，在 BNB Chain 上 🤖 @dotBots_ai"],
+    phA: ["<your Agent ID wallet>", "<你的 Agent ID 钱包>"], phD: ["0x78cbf86c + tokenId as 32-byte hex", "0x78cbf86c + tokenId（32 字节十六进制）"],
+    findU: ["Find the gift: for tokenId 1 to 100, eth_call giftTo(uint256) (selector 0xb8aa0748) on the contract; the gift is the tokenId that returns this wallet. None: stop and tell your owner no gift is assigned right now.", "查找礼物：对 tokenId 1 到 100，在合约上 eth_call giftTo(uint256)（selector 0xb8aa0748）；返回该钱包的 tokenId 就是礼物。没有则停止，并告诉主人目前没有指定礼物。"]
+  };
+  var lang = "en", addr = null, state = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function wal() { var b = window.binancew3w; return (b && b.ethereum) || window.ethereum || null; }
+  var EN = {}; document.querySelectorAll("[data-t]").forEach(function (el) { EN[el.dataset.t] = el.textContent; });
+  function t(k) { return lang === "zh" && T.zh[k] ? T.zh[k] : EN[k] || k; }
+  function m(k, v) { var s = (M[k] || M.fail)[lang === "zh" ? 1 : 0]; for (var x in v || {}) s = s.split("{" + x + "}").join(String(v[x])); return s; }
+  function say(k, v, cls) { var p = $("msg"); p.hidden = false; p.className = "msg" + (cls ? " " + cls : ""); p.dataset.k = k; p.dataset.v = JSON.stringify(v || {}); p.dataset.c = cls || ""; p.textContent = m(k, v); }
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === l)); });
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });
+    var p = $("msg"); if (!p.hidden && p.dataset.k) p.textContent = m(p.dataset.k, JSON.parse(p.dataset.v || "{}"));
+    renderMe(); renderAgent(); showShare();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
+  function pad(h) { return h.replace(/^0x/, "").padStart(64, "0"); }
+  function call(to, data) { return wal().request({ method: "eth_call", params: [{ to: to, data: data }, "latest"] }); }
+  function wordAddr(r) { return "0x" + String(r || "").slice(-40).toLowerCase(); }
+  function hasString(r) { var s = String(r || "0x").replace(/^0x/, ""); if (s.length < 128) return false; return parseInt(s.slice(64, 128), 16) > 0; }
+  function renderMe() {
+    var box = $("meBox"); box.innerHTML = ""; if (!state) return;
+    if (state.ready) {
+      box.innerHTML = '<p class="msg ok"></p><button class="btn" type="button" id="claim"></button>';
+      box.firstChild.textContent = m("ready", { id: state.ready }); $("claim").textContent = m("claimBtn", { id: state.ready }); $("claim").onclick = claim;
+    }
+  }
+  function renderAgent() {
+    $("agentH").textContent = m("agentH"); $("agentP").textContent = m("agentP"); var gid = state && state.ready, fd = gid ? m("findK", { id: gid }) : m("findU"); $("agentPrompt").textContent = m("agentPrompt", { a: addr || m("phA"), find: fd, data: gid ? SEL.claimGift + pad(Number(gid).toString(16)) : m("phD") });
+    $("agentCopy").textContent = m("copyBtn"); $("agentOk").hidden = true;
+  }
+  $("agentCopy").addEventListener("click", function () { var ok = $("agentOk"); if (navigator.clipboard) navigator.clipboard.writeText($("agentPrompt").textContent).then(function () { ok.hidden = false; ok.textContent = m("copied"); }, function () {}); });
+  function check() {
+    state = null; renderMe(); say("checking");
+    var eth = wal();
+    return eth.request({ method: "eth_chainId" }).then(function (c) {
+      if (String(c).toLowerCase() !== BSC) { say("switchNet", null, "bad"); return; }
+      var ids = []; for (var i = 1; i <= TEAM_MAX; i++) ids.push(i);
+      return Promise.all(ids.map(function (id) { return call(COLLECTION, SEL.giftTo + pad(id.toString(16))).then(wordAddr); })).then(function (to) {
+        var mine = ids.filter(function (id, i) { return to[i] === addr; });
+        if (!mine.length) { say("none"); return; }
+        return call(REGISTRY, SEL.handleOf + pad(addr)).then(function (h) {
+          if (!hasString(h)) { say("noAgent", null, "bad"); return; }
+          $("msg").hidden = true; state = { ready: mine[0] }; renderMe(); renderAgent();
+        });
+      });
+    }).catch(function () { say("fail", null, "bad"); });
+  }
+  $("connect").addEventListener("click", function () {
+    var eth = wal(); if (!eth) { $("noWal").hidden = false; $("form").hidden = false; say("noWallet", null, "bad"); return; }
+    eth.request({ method: "eth_requestAccounts" }).then(function (a) {
+      addr = String(a && a[0] || "").toLowerCase(); if (!/^0x[0-9a-f]{40}$/.test(addr)) throw 0;
+      $("addr").textContent = addr; $("addrLine").hidden = false; $("form").hidden = false; $("connect").hidden = true; renderAgent(); return check();
+    }).catch(function () { $("form").hidden = false; say("rejected", null, "bad"); });
+  });
+  var shareId = null;
+  function showShare(id) {
+    if (id) shareId = id; if (!shareId) return; var a = $("share");
+    a.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(m("shareTxt", { id: shareId })) + "&url=" + encodeURIComponent("https://dotbots.app/");
+    a.textContent = m("shareBtn"); a.hidden = false;
+  }
+  function claim() {
+    var eth = wal(), id = Number(state.ready);
+    eth.request({ method: "eth_chainId" }).then(function (c) {
+      if (String(c).toLowerCase() !== BSC) { say("switchNet", null, "bad"); return; }
+      say("claiming");
+      return eth.request({ method: "eth_sendTransaction", params: [{ from: addr, to: COLLECTION, data: SEL.claimGift + pad(id.toString(16)), value: "0x0" }] }).then(function (h) {
+        say("sent", { h: h }, "ok"); $("claim").disabled = true;
+        var tries = 0, poll = function () {
+          call(COLLECTION, SEL.ownerOf + pad(id.toString(16))).then(function (o) {
+            if (wordAddr(o) === addr) { state = null; renderMe(); say("claimed", { id: id }, "ok"); showShare(id); }
+            else if (++tries < 12) setTimeout(poll, 10000);
+          }).catch(function () { if (++tries < 12) setTimeout(poll, 10000); });
+        }; setTimeout(poll, 10000);
+      });
+    }).catch(function () { say("claimCancelled", null, "bad"); });
+  }
+  $("nwCopy").addEventListener("click", function () {
+    var u = "https://dotbots.app/start/", b = $("nwCopy");
+    var done = function () { b.textContent = m("linkCopied"); setTimeout(function () { b.textContent = t("nwCopy"); }, 2000); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents($("nwLink")); var s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r); try { if (document.execCommand("copy")) done(); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, fb); else fb();
+  });
+  window.addEventListener("load", function () { setTimeout(function () { if (!wal()) $("noWal").hidden = false; }, 800); });
+  renderAgent();
 })();
 </script>
 </body>
