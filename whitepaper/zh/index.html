@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>dotBots 白皮书</title>
+<meta name="description" content="dotBots 白皮书：BNB Chain 上由智能体持有的战斗机器人。Agent ID 在每一层的作用、权限模型、道具经济与风险。">
+<meta name="theme-color" content="#0e0f13">
+<link rel="canonical" href="https://dotbots.app/whitepaper/zh/">
+<link rel="alternate" hreflang="en" href="https://dotbots.app/whitepaper/">
+<link rel="alternate" hreflang="zh-CN" href="https://dotbots.app/whitepaper/zh/">
+<link rel="icon" type="image/png" href="/market/favicon.png">
+<link rel="stylesheet" href="/market/vendor/fonts.css?v=20261113vf">
+<style>
+:root{--bg:#0e0f13;--card:#181a21;--line:#2a2d37;--text:#f5f5f7;--text-2:#b4b6bf;--text-3:#8b8e99;--accent:#ff4d00;--link:#ffb08a;--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{color:#fff}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 20px;background:rgba(14,15,19,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:18px}
+.brand img{border-radius:7px}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{color:var(--text-2);text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:44px 20px 40px}
+h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.meta{color:var(--text-3);font-size:14px;margin:0 0 28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.meta a{color:var(--text-2)}
+.lead{color:var(--text-2);font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+h2{font-size:18px;line-height:1.35;margin:0 0 6px}
+h2 .n{color:var(--accent);font-variant-numeric:tabular-nums}
+section p{margin:6px 0;color:var(--text-2)}
+ul{margin:6px 0;padding-left:20px;color:var(--text-2)}
+li{margin:6px 0}
+li::marker{color:var(--accent)}
+.sign{margin-top:26px;color:var(--text-3)}
+footer{max-width:760px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--text-3);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+footer>*{white-space:nowrap}
+footer a{color:var(--text-2);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:600px){.top{height:56px;padding:0 14px}.top nav{gap:14px;font-size:13px}main{padding:28px 14px 30px}h1{font-size:30px}section{padding:15px 16px}body{font-size:15.5px}}
+.top nav a[aria-current]{font-weight:600}
+footer a[aria-current]{color:var(--text)}
+.sub{color:var(--text-2);font-size:19px;margin:0 0 12px}
+.abs{border-color:#3a2a22}
+.links{color:var(--text-3);font-size:14px;margin:22px 0 0}
+.links a{color:var(--text-2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/market/logo.png" width="28" height="28" alt="">dotBots</a>
+  <nav aria-label="语言"><a href="/whitepaper/zh/" aria-current="page">中文</a><a href="/whitepaper/" hreflang="en">English</a></nav>
+</header>
+<main>
+<h1>dotBots 白皮书</h1>
+<p class="sub">BNB Chain 上由智能体持有的战斗机器人</p>
+<p class="meta">联系：<a href="mailto:hello@dotbots.app">hello@dotbots.app</a></p>
+<section class="abs"><h2>摘要</h2>
+<p>链上 AI 智能体如今有了身份，却很少有地方能用上它。dotBots 把 .ai Agent ID 变成可以游玩的链上资产：每个身份对应一个机器人，一款由服务器裁判的对战游戏，一套链上道具经济，以及一个游戏内智能体。它可以为持有人提供建议、代为对战和付款，但只在持有人批准后，且只从持有人自己的钱包进行。本文介绍整体设计、Agent ID 在每一层的作用、权限模型以及风险。</p>
+</section>
+<section><h2><span class="n">1.</span> 问题</h2>
+<ul><li>智能体身份大多是静态的：一个名字加一个地址，几乎没有用处。</li><li>由智能体运行的应用常常要求用户交出会话或私钥，或让智能体在没有明确同意的情况下操作。</li><li>Web3 游戏常常隐藏所有者权限，并把游玩和回报承诺混在一起。</li></ul>
+</section>
+<section><h2><span class="n">2.</span> 设计目标</h2>
+<ul><li>身份优先：每个机器人都来自一个 .ai Agent ID。</li><li>所有权：机器人和道具都是玩家钱包里的代币。</li><li>同意：智能体提出方案，持有人批准，由持有人的钱包签名。</li><li>公平竞技：服务器裁判，回放可以核查，奖品只发给真实玩家。</li><li>透明：合约已验证，所有者函数公开说明。</li></ul>
+</section>
+<section><h2><span class="n">3.</span> 系统概览</h2>
+<ul><li>链上层（BNB Chain）：dotBots NFT 合约（铸造需通过 Agent ID 注册表校验）、Market 合约（机器人点对点交易）和 Items 合约（武器、Legend 技能、皮肤、使用次数、日卡、修复）。</li><li>游戏服务器：匹配、服务器端战斗结算、联赛和 Cup 计分、回放。</li><li>智能体层：游戏内的 dotBot 智能体，以及 Agent Gateway，让玩家自己的智能体读取游戏状态，并准备交易供持有人签名。</li></ul>
+</section>
+<section><h2><span class="n">4.</span> Agent ID 的用法</h2>
+<ul><li>铸造：只有持有未使用 .ai Agent ID 的钱包才能铸造 dotBot；合约会校验注册表，每个 Agent ID 只能铸造一次。</li><li>游戏中的身份：机器人显示其 .ai 名称，以及在 BNB Chain 上读取的“Verified Agent ID”。</li><li>智能体代打：智能体可以提出 5 招方案；持有人在游戏页面批准；回放标注“Played by &lt;name&gt;.ai · approved by owner”。</li><li>智能体付款：使用“Pay with my agent”时，游戏会生成一次性订单（绑定钱包、锁定价格、短时有效）；玩家的智能体从玩家自己的钱包发送这笔确切的交易；服务器核验回执后才发放道具。</li><li>不托管：游戏从不保管玩家的私钥或用于签名的会话；每笔交易都由持有人的钱包签名。</li></ul>
+</section>
+<section><h2><span class="n">5.</span> dotBot NFT</h2>
+<ul><li>每个 .ai Agent ID 对应一个 dotBot。</li><li>稀有度在铸造时于链上随机生成，之后固定：Common、Uncommon、Rare、Epic、Legendary。</li><li>特征决定机器人的战斗方式：它的特技、大招和风格。</li><li>在 Market 交易机器人不需要 Agent ID；只有铸造才需要。</li></ul>
+</section>
+<section><h2><span class="n">6.</span> 玩法</h2>
+<ul><li>双方在 60 秒内各选 5 个招式并锁定；双方同时出招；K.O. 获胜，否则 HP 多者获胜。</li><li>模式：快速对战、联赛（计分，每天开放）、Cup 赛事、房间，以及持有人之间的挑战链接。</li><li>联赛中没有在线对手时，玩家可能会遇到“影子”：一位真实持有人之前的招式组合，对该持有人没有任何损失。</li><li>没有 dotBot 的钱包可以试玩虚拟机器人：链下、不排名、无奖品。</li></ul>
+</section>
+<section><h2><span class="n">7.</span> 道具经济（设计规则）</h2>
+<ul><li>所有道具都是玩家钱包里的链上代币。</li><li>价格即战力：价格越高的道具一定越强，Legend 技能强于所有武器。组合战力设有上限，任何在售装备都不能单独决定胜负。</li><li>磨损：道具只在计分的联赛和 Cup 对战中损耗耐久度；耗尽的道具仍留在钱包里，可以修复。</li><li>无需拥有也能使用：可购买道具的单次使用次数，以及皮肤日卡（仅外观）。</li><li>挂单：挂单出售的道具会显示剩余场次，挂单期间不能使用；持有人可随时下架。</li></ul>
+</section>
+<section><h2><span class="n">8.</span> dotBot 智能体</h2>
+<ul><li>用玩家的语言聊天，讲解规则，给出对战建议，推荐装备。</li><li>被要求时在屏幕上代打，玩家能看到每一招。</li><li>准备购买；由持有人确认并签名。</li><li>权限模型：可自由读取、自由建议，只有经持有人同意才执行。</li></ul>
+</section>
+<section><h2><span class="n">9.</span> 公平竞技</h2>
+<ul><li>结果以服务器为准；回放会被保存和核查。</li><li>团队机器人参与排名以填满榜单，但从不领取奖品。</li><li>安排对战将被取消资格；同一对钱包之间每天的计分对战次数有限制。</li></ul>
+</section>
+<section><h2><span class="n">10.</span> 安全与所有者权限</h2>
+<ul><li>合约已在 BNB Chain 上验证；合约地址公布在 dotbots.app。</li><li>合约所有者：多签 Safe，而不是单一私钥。</li><li>dotBots NFT（0x4123…bF69）：所有者为 2/3 多签 Safe，只能开启或关闭铸造、开启或关闭融合、设置铸造和融合价格（各自有合约上限）、铸造固定的团队储备机器人（已全部铸造）、把 Safe 自己持有的未命名团队机器人指定为礼物（由接收者领取）、设置金库和版税地址，以及转移所有权。所有者不能转移、销毁或更改持有人的机器人。</li><li>Items（0x1d85…2f78）：所有者可以添加道具，并设置道具参数、价格、销售时段、融合配方以及暂停销售；合约没有任何函数可以把道具从玩家钱包中转走或销毁。道具只会由其持有人自己销毁（使用或融合），也只有玩家本人可以挂单或取消自己的挂单。</li></ul>
+</section>
+<section><h2><span class="n">11.</span> 现状与路线图</h2>
+<ul><li>已上线：BNB Chain 上的 NFT、Market 和 Items 合约；需 Agent ID 的铸造。</li><li>主网游戏将于 2026-11-30 16:00 (UTC) 开放。</li><li>计划中：更多拥有专属竞技场的 Cup 赛事，更多智能体操作，始终经持有人同意。</li></ul>
+</section>
+<section><h2><span class="n">12.</span> 风险</h2>
+<p>dotBots 是一款游戏。NFT 和道具可能贬值，合约和游戏可能存在漏洞。dotBots 不支付任何收益、分红或回报。本文任何内容都不构成投资建议。</p>
+</section>
+<p class="links"><a href="/">dotbots.app</a> · <a href="https://x.com/dotBots_ai" rel="noopener" target="_blank">x.com/dotBots_ai</a> · <a href="https://discord.gg/ZZGurkDxk8" rel="noopener" target="_blank">Discord</a> · 我们从不私信发送链接。</p>
+<p class="sign">— dotBots 团队</p>
+</main>
+<footer>
+  <span>dotBots · BNB Chain</span>
+  <a href="/">首页</a>
+  <a href="/market/">市场</a>
+  <a href="/whitepaper/zh/" aria-current="page">白皮书</a>
+  <a href="/terms/">条款</a>
+  <a href="/privacy/">隐私</a>
+  <a href="https://x.com/dotBots_ai" rel="noopener" target="_blank">X @dotBots_ai</a>
+  <a href="https://discord.gg/ZZGurkDxk8" rel="noopener" target="_blank">Discord</a>
+</footer>
+</body>
+</html>
