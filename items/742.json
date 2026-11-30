@@ -1,0 +1,19 @@
+{
+  "name": "Rare Gravity Field Repair",
+  "description": "Restores a broken Rare Gravity Field Legend Skill to full in the dotBots game. Uses only, can't be sold.",
+  "image": "https://dotbots.app/items/img/142.png",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Legend Skill Repair"
+    },
+    {
+      "trait_type": "Skill",
+      "value": "Gravity Field"
+    },
+    {
+      "trait_type": "Grade",
+      "value": "Rare"
+    }
+  ]
+}
