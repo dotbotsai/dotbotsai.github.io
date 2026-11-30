@@ -885,6 +885,10 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 @media (max-width:480px){.jg__pool{font-size:clamp(28px,9.4vw,44px)!important}}
 .jg__tlbl{margin:0;width:100%;text-align:center;font-size:12px;color:rgba(245,245,247,.6)}
 .jg__sub{margin:2px 0 0;font-size:13px;color:rgba(245,245,247,.75)}
+.jg__cd{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:13px;color:rgba(245,245,247,.75)}
+.jg__cd b{font:700 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#FFB020;min-width:2ch;text-align:right}
+.jg__cd i{font-style:normal;margin-right:4px}
+.jg__cd .jg__cde{font-weight:700;color:#fff}
 .jg__btn{margin-top:6px;display:inline-block;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,176,32,.6);color:#ffb020;font-weight:700;font-size:14px;text-decoration:none}
 .jg__btn:hover{background:rgba(255,176,32,.14)}
 .jg__bots{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px}
@@ -1090,10 +1094,11 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
               <p class="jg__safe" data-zh="已在链上，存放于团队 Safe 多签钱包。">Already on-chain in the team Safe.</p>
               <h3 class="jg__h" data-zh="铸造的 dotBots 越多，奖池越大">The more dotBots minted, the bigger the pool</h3>
               <p class="jg__sub" data-zh="截止 2026-12-20 16:00（UTC）">Until 2026-12-20 16:00 (UTC)</p>
+              <div class="jg__cd" id="jgCd" dir="ltr" aria-label="Countdown"><span data-zh="距截止">Ends in</span> <span class="jg__cdn"><b id="jgCdD">--</b><i data-zh="天">d</i><b id="jgCdH">--</b><i data-zh="时">h</i><b id="jgCdM">--</b><i data-zh="分">m</i><b id="jgCdS">--</b><i data-zh="秒">s</i></span><span class="jg__cde" hidden data-zh="已截止">Ended</span></div>
               <div class="jg__row"><span class="jg__n" id="jgN">—</span><span class="jg__of">/ 1,000</span></div>
               <div class="jg__bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" id="jgBar"><i id="jgFill"></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div>
               <ol class="jg__tiers" id="jgTiers" dir="ltr"><li data-t="250"><b>250</b><span>2,500 USDT</span></li><li data-t="500"><b>500</b><span>5,000 USDT</span></li><li data-t="750"><b>750</b><span>7,500 USDT</span></li><li data-t="1000"><b>1,000</b><span>10,000 USDT</span></li></ol>
-              <p class="jg__tlbl" data-zh="按里程碑发放：每达到一个新铸造数量，开启对应奖池">Paid by milestone: each new-mint level unlocks its pool</p>
+              <p class="jg__tlbl" data-zh="奖池 = 2026-12-20 16:00（UTC）时达到的最高里程碑">Pool = highest milestone reached by 2026-12-20 16:00 (UTC)</p>
               <p class="jg__sub" data-zh="达到 10,000 USDT 时：第 1 名 5,000 · 第 2 名 2,000 · 第 3 名 1,000 · 5 篇最佳帖子共 2,000">At 10,000 USDT: 1st 5,000 · 2nd 2,000 · 3rd 1,000 · 5 best posts 2,000</p>
               <p class="jg__sub" data-zh="从 #134 起每铸造 1 个 dotBot 计 1 次新铸造。">Every dotBot minted from #134 counts as 1 new mint.</p>
               <a class="jg__btn" href="https://bscscan.com/address/0xA9c76FeEcdA249BbE14d3a330a3739821f69d910#tokentxns" target="_blank" rel="noopener noreferrer" data-zh="在 BscScan 查看">Verify on BscScan</a>
@@ -2110,5 +2115,6 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
   tick(); setInterval(tick, 1000);
 })();
 </script>
+<script>(function(){var E=Date.UTC(2026,11,20,16,0,0),r=document.getElementById("jgCd");if(!r)return;var n=r.querySelector(".jg__cdn"),x=r.querySelector(".jg__cde"),D=document.getElementById("jgCdD"),H=document.getElementById("jgCdH"),M=document.getElementById("jgCdM"),S=document.getElementById("jgCdS"),t;function p(v){return(v<10?"0":"")+v}function u(){var d=Math.floor((E-Date.now())/1000);if(d<=0){n.hidden=true;x.hidden=false;clearInterval(t);return}D.textContent=Math.floor(d/86400);H.textContent=p(Math.floor(d%86400/3600));M.textContent=p(Math.floor(d%3600/60));S.textContent=p(d%60)}u();t=setInterval(u,1000)})();</script>
 <script>(function(){var T0=Date.UTC(2026,10,30,16,0,0),b=document.getElementById("cupPlay");if(!b)return;function open(){b.href="https://play.dotbots.app";b.classList.remove("is-locked");b.removeAttribute("aria-disabled");b.setAttribute("data-zh","开始游戏");b.setAttribute("data-en","Play");b.textContent=(document.documentElement.lang||"").indexOf("zh")===0?"开始游戏":"Play";}var d=T0-Date.now();if(d<=0)open();else if(d<2147483647)setTimeout(open,d+500);})();</script>
 </body></html>
