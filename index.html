@@ -832,6 +832,8 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 .cup__rules li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.06); font-size: 15px; line-height: 1.35; color: #f6eadb; min-width: 0; }
 .cup__ri { flex: none; display: grid; color: #ffb347; }
 .cup__btn { margin-top: 16px; background: #ffc94a; color: #2a1a0c; font-weight: 700; }
+.cup__btn.is-locked { background: #4a3a22; color: #cbb98f; cursor: not-allowed; pointer-events: none; }
+.cup__btn.is-locked::after { content: none !important; }
 .cup__r { padding: 18px; border-radius: 20px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,190,110,.22); display: flex; flex-direction: column; min-width: 0; }
 .cup__ph { margin: 0 0 12px; font-size: 20px; font-weight: 800; color: #ffc94a; }
 .cup__prizes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -1050,13 +1052,12 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
           </div>
         </section>
 
-
         <section class="cup" id="cup" aria-labelledby="cupTitle">
           <div class="cup__in">
             <div class="cup__l">
               <p class="cup__eyebrow" data-zh="主网">Mainnet</p>
-              <h2 class="cup__title" id="cupTitle"><span class="cup__cupicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3V3zm0 4H5v1a3 3 0 0 0 1.4 2.5A6 6 0 0 1 6 9V7zm12 0v2a6 6 0 0 1-.4 1.5A3 3 0 0 0 19 8V7h-1z"/></svg></span>Bot Battle</h2>
-              <p class="cup__tsub" data-zh="主网上线活动 · 500 USDT 奖池">Mainnet launch event · 500 USDT prize pool</p>
+              <h2 class="cup__title" id="cupTitle"><span class="cup__cupicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M6 3h12v2h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h3V3zm0 4H5v1a3 3 0 0 0 1.4 2.5A6 6 0 0 1 6 9V7zm12 0v2a6 6 0 0 1-.4 1.5A3 3 0 0 0 19 8V7h-1z"/></svg></span>Genesis Clash</h2>
+              <p class="cup__tsub" data-zh="首个 Bot Battle 主网活动 · 500 USDT">First Bot Battle mainnet event · 500 USDT</p>
               <div class="cup__dt">
                 <div class="cup__box"><span class="cup__lbl" data-zh="开始（UTC）">Starts (UTC)</span><span class="cup__val" dir="ltr">2026-11-30 16:00</span></div>
                 <div class="cup__box"><span class="cup__lbl" data-zh="结束（UTC）">Ends (UTC)</span><span class="cup__val" dir="ltr">2026-12-07 16:00</span></div>
@@ -1067,20 +1068,42 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
                 <li><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></span><span class="" data-zh="每个 dotBot 以自己的 .ai 名字上榜">Each bot ranks under its own .ai name</span></li>
                 <li><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/></svg></span><span class="" data-zh="还没有 dotBot？可用虚拟机器人试玩（不计排名，无奖励）">No dotBot yet? Try a Virtual bot (unranked, no prizes)</span></li>
               </ul>
-              <a class="btn cup__btn" href="https://x.com/dotBots_ai" target="_blank" rel="noopener" data-zh="在 X 关注 @dotBots_ai">Follow @dotBots_ai on X</a>
-              <p class="cup__fine cup__fine--a" data-zh="测试网进度不会转入主网。">Testnet progress does not carry over to mainnet.</p>
+              <a class="btn cup__btn is-locked" id="cupPlay" role="link" aria-disabled="true" target="_blank" rel="noopener" data-zh="2026-11-30 16:00（UTC）开放">Opens 2026-11-30 16:00 (UTC)</a>
             </div>
             <div class="cup__r">
-              <p class="cup__ph"><span class="" data-zh="测试网杯赛已结束">Testnet Cup has ended</span></p>
+              <p class="cup__ph"><span class="" data-zh="奖励 · 500 USDT">Prizes · 500 USDT</span></p>
               <ul class="cup__prizes" style="flex:1;grid-auto-rows:1fr">
-                <li class="cup__p"><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="cup__pt"><span class="cup__what" data-zh="已于 2026-11-30 05:00（UTC）结束">Ended 2026-11-30 05:00 (UTC)</span></span></li>
-                <li class="cup__p"><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span class="cup__pt"><span class="cup__what" data-zh="团队审核后公布获奖者">Winners announced after team review</span></span></li>
-                <li class="cup__p"><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1.5-3-5-3.5-5-1.2C7 8 12 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 12 8 12 8z"/></svg></span><span class="cup__pt"><span class="cup__what" data-zh="奖励经团队审核后发放">Prizes are sent after team review</span></span></li>
+                <li class="cup__p cup__p--1"><span class="cup__medal cup__medal--1" aria-hidden="true">1</span><span class="cup__pt"><span class="cup__what" dir="ltr" data-zh="300 USDT">300 USDT</span><span class="cup__extra" data-zh="+ Genesis Clash 徽章（游戏内）">+ Genesis Clash badge (in-game)</span></span></li>
+                <li class="cup__p"><span class="cup__medal cup__medal--2" aria-hidden="true">2</span><span class="cup__pt"><span class="cup__what" dir="ltr" data-zh="100 USDT">100 USDT</span></span></li>
+                <li class="cup__p"><span class="cup__medal cup__medal--3" aria-hidden="true">3</span><span class="cup__pt"><span class="cup__what" dir="ltr" data-zh="50 USDT">50 USDT</span></span></li>
+                <li class="cup__p"><span class="cup__medal cup__medal--4" aria-hidden="true">★</span><span class="cup__pt"><span class="cup__what" dir="ltr" data-zh="50 USDT · 关于 dotBots 的最佳帖子">50 USDT · best post about dotBots</span></span></li>
               </ul>
-              <p class="cup__fine" data-zh="获奖者名单与奖励发放消息请关注 @dotBots_ai。">Follow @dotBots_ai for the winners and prize news.</p>
+              <p class="cup__fine" data-zh="第 1–3 名按活动结束时的联赛积分排名。">1st to 3rd by League points at the end of the event.</p>
             </div>
           </div>
         </section>
+
+          <div class="jg" id="joinGate">
+            <div class="jg__txt">
+              <span class="jg__eye" data-zh="主网 · 奖池">Mainnet · Prize pool</span>
+              <p class="jg__pool" data-zh="10,000 USDT">10,000 USDT</p>
+              <p class="jg__safe" data-zh="已在链上，存放于团队 Safe 多签钱包。">Already on-chain in the team Safe.</p>
+              <h3 class="jg__h" data-zh="铸造的 dotBots 越多，奖池越大">The more dotBots minted, the bigger the pool</h3>
+              <p class="jg__sub" data-zh="截止 2026-12-20 16:00（UTC）">Until 2026-12-20 16:00 (UTC)</p>
+              <div class="jg__row"><span class="jg__n" id="jgN">—</span><span class="jg__of">/ 1,000</span></div>
+              <div class="jg__bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" id="jgBar"><i id="jgFill"></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div>
+              <ol class="jg__tiers" id="jgTiers" dir="ltr"><li data-t="250"><b>250</b><span>2,500 USDT</span></li><li data-t="500"><b>500</b><span>5,000 USDT</span></li><li data-t="750"><b>750</b><span>7,500 USDT</span></li><li data-t="1000"><b>1,000</b><span>10,000 USDT</span></li></ol>
+              <p class="jg__tlbl" data-zh="新铸造的 dotBots → 开启的奖池">New dotBots minted → prize pool unlocked</p>
+              <p class="jg__sub" data-zh="达到 10,000 USDT 时：第 1 名 5,000 · 第 2 名 2,000 · 第 3 名 1,000 · 5 篇最佳帖子共 2,000">At 10,000 USDT: 1st 5,000 · 2nd 2,000 · 3rd 1,000 · 5 best posts 2,000</p>
+              <p class="jg__sub" data-zh="从 #134 起每铸造 1 个 dotBot 计 1 次新铸造。">Every dotBot minted from #134 counts as 1 new mint.</p>
+              <a class="jg__btn" href="https://bscscan.com/address/0xA9c76FeEcdA249BbE14d3a330a3739821f69d910#tokentxns" target="_blank" rel="noopener noreferrer" data-zh="在 BscScan 查看">Verify on BscScan</a>
+            </div>
+            <div class="jg__bots" aria-hidden="true">
+              <img class="jg__bot jg__bot--l" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjgwIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjgwIiBmaWxsPSIjMTQwRjJEIi8+PHJlY3QgeD0iMCIgeT0iNDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiNGRjJFODgiLz48cmVjdCB4PSIwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiMwMEYwRkYiLz48cmVjdCB4PSIwIiB5PSIxOTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiM3Q0ZGNEYiLz48cmVjdCB4PSIxMTUiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMzAiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSIxMDUiIHk9IjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxNSIgZmlsbD0iI0ZGQjAyMCIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiM3Q0ZGNEYiLz48cmVjdCB4PSI1MCIgeT0iODAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzdDRkY0RiIvPjxyZWN0IHg9IjE4MCIgeT0iODAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzdDRkY0RiIvPjxyZWN0IHg9Ijc1IiB5PSI3MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjI1IiBmaWxsPSIjMUIxQjFGIi8+PHJlY3QgeD0iODUiIHk9Ijc3IiB3aWR0aD0iMjAiIGhlaWdodD0iMTIiIGZpbGw9IiMwMEYwRkYiLz48cmVjdCB4PSIxMzUiIHk9Ijc3IiB3aWR0aD0iMjAiIGhlaWdodD0iMTIiIGZpbGw9IiMwMEYwRkYiLz48cmVjdCB4PSI5NSIgeT0iMTIwIiB3aWR0aD0iNTAiIGhlaWdodD0iMjAiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSIxMDUiIHk9IjEyNSIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIGZpbGw9IiNGRkQ4NEQiLz48cmVjdCB4PSIxMTciIHk9IjEyNSIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIGZpbGw9IiNGRkQ4NEQiLz48cmVjdCB4PSIxMjkiIHk9IjEyNSIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIGZpbGw9IiNGRkQ4NEQiLz48cmVjdCB4PSI1MCIgeT0iMTcwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjU1IiBmaWxsPSIjN0NGRjRGIi8+PHJlY3QgeD0iNjUiIHk9IjE4MiIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzFCMUIxRiIvPjxyZWN0IHg9IjgwIiB5PSIxOTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNCIgZmlsbD0iI0ZGMkU4OCIvPjwvc3ZnPg==" alt=""/>
+              <img class="jg__bot jg__bot--r" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjgwIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjgwIiBmaWxsPSIjMTQwRjJEIi8+PHJlY3QgeD0iMCIgeT0iNDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiNGRjJFODgiLz48cmVjdCB4PSIwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiMwMEYwRkYiLz48cmVjdCB4PSIwIiB5PSIxOTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAiIGZpbGw9IiM3Q0ZGNEYiLz48cmVjdCB4PSI4MCIgeT0iMjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzJCMkQ0MiIvPjxyZWN0IHg9IjcwIiB5PSI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI0ZGOEEwMCIvPjxyZWN0IHg9IjYwIiB5PSI2MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNGRjhBMDAiLz48cmVjdCB4PSI0MCIgeT0iOTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI0MwQzdEMSIvPjxyZWN0IHg9IjE4MCIgeT0iOTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI0MwQzdEMSIvPjxyZWN0IHg9IjgwIiB5PSI4MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iMTMwIiB5PSI4MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSIxNDAiIHk9IjkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSI5MCIgeT0iMTMwIiB3aWR0aD0iNjAiIGhlaWdodD0iMTAiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSI4MCIgeT0iMTIwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiMxQjFCMUYiLz48cmVjdCB4PSIxNTAiIHk9IjEyMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjMUIxQjFGIi8+PHJlY3QgeD0iNjAiIHk9IjE3MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1NSIgZmlsbD0iI0ZGOEEwMCIvPjxyZWN0IHg9Ijc1IiB5PSIxODIiIHdpZHRoPSI5MCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzFCMUIxRiIvPjxyZWN0IHg9IjExMCIgeT0iMTkwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIGZpbGw9IiMwMEYwRkYiLz48L3N2Zz4=" alt=""/>
+            </div>
+          </div>
+
 
         <section class="section" id="live" data-nav="Live" data-nav-zh="实时">
           <div class="head">
@@ -2087,4 +2110,5 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
   tick(); setInterval(tick, 1000);
 })();
 </script>
+<script>(function(){var T0=Date.UTC(2026,10,30,16,0,0),b=document.getElementById("cupPlay");if(!b)return;function open(){b.href="https://play.dotbots.app";b.classList.remove("is-locked");b.removeAttribute("aria-disabled");b.setAttribute("data-zh","开始游戏");b.setAttribute("data-en","Play");b.textContent=(document.documentElement.lang||"").indexOf("zh")===0?"开始游戏":"Play";}var d=T0-Date.now();if(d<=0)open();else if(d<2147483647)setTimeout(open,d+500);})();</script>
 </body></html>
