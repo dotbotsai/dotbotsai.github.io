@@ -1881,6 +1881,14 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
         $("moreBtn").addEventListener("click", loadMore);
 
         /* ---------- find a bot ---------- */
+        /* owner is never shown; only "Yours" when the visitor's already-connected wallet holds it (eth_accounts, no prompt) */
+        async function myAccounts() {
+          try {
+            var eth = window.ethereum; if (!eth || !eth.request) return [];
+            var a = await Promise.race([eth.request({ method: "eth_accounts" }), new Promise(function (r) { setTimeout(function () { r([]); }, 1500); })]);
+            return (a || []).map(function (x) { return String(x).toLowerCase(); });
+          } catch (e) { return []; }
+        }
         async function findBot() {
           var out = $("findOut"), q = String($("findId").value).trim(), id = parseId(q.replace(/^#/, ""));
           if (id === null) { out.innerHTML = L("Enter a token id.", "请输入 Token ID。", "x-msg is-bad", "p"); return; }
@@ -1891,7 +1899,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
             var rows = (m.attributes || []).map(function (a) {
               return '<div class="row"><dt>' + esc(a.trait_type) + "</dt><dd>" + esc(a.value) + "</dd></div>";
             }).join("");
-            if (owner) rows += '<div class="row"><dt>' + L("Owner", "持有者") + '</dt><dd><a class="link x-mono" href="https://bscscan.com/address/' + owner + '" target="_blank" rel="noopener">' + shortAddr(owner) + "</a></dd></div>";
+            if (owner && (await myAccounts()).indexOf(owner.toLowerCase()) >= 0) rows += '<div class="row"><dt>' + L("Owner", "持有者") + "</dt><dd>" + L("Yours", "你的") + "</dd></div>";
             out.innerHTML = '<div class="x-find"><img alt="' + esc(m.name || "dotBot #" + id) + '" /><div class="x-find__info"><h3>' + esc(m.name || "dotBot #" + id) + "</h3>" +
               tierTag(tierOf(m)) + (FIRST_ROUND.indexOf(Number(id)) >= 0 ? L("First Round", "首轮", "x-fr") : "") + (isTeam(m) ? L("dotBots team", "dotBots 团队", "x-team") : "") +
               '<div class="breakdown"><dl>' + rows + "</dl></div>" +
