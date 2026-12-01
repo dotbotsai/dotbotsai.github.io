@@ -860,6 +860,13 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 .cup__st--4 { width: 18%; } .cup__st--4 b { height: 20px; background: linear-gradient(180deg, #8fc3ff, #4b8ee8); color: #10223d; font-size: 14px; }
 .cup__fine { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: rgba(246,234,219,.66); }
 .cup__fine--a { margin-top: 14px; font-size: 14px; color: rgba(246,234,219,.86); }
+.cup__ai { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(255,201,74,.35); border-radius: 14px; background: rgba(0,0,0,.18); }
+.cup__ait { margin: 0; font-weight: 700; font-size: 15px; color: #ffc94a; }
+.cup__aiw { margin-top: 10px; display: flex; gap: 8px; align-items: stretch; }
+.cup__aip { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.35); color: #f6eadb; font: 13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; word-break: break-word; }
+.cup__aic { flex: none; padding: 0 14px; border: 0; border-radius: 10px; background: #ffc94a; color: #2a1a0c; font-weight: 700; font-size: 13px; cursor: pointer; }
+.cup__aic:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cup__ai a { color: #ffc94a; text-decoration: underline; }
 @media (max-width: 900px) { .cup__in { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .cup__dt { grid-template-columns: 1fr; } .cup__rules { grid-template-columns: 1fr; } .cup__what { font-size: 15px; } .cup__p--1 .cup__what { font-size: 16px; } .cup__val { font-size: 22px; } }
 
@@ -1073,6 +1080,14 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
                 <li><span class="cup__ri" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/></svg></span><span class="" data-zh="还没有 dotBot？可用虚拟机器人试玩（不计排名，无奖励）">No dotBot yet? Try a Virtual bot (unranked, no prizes)</span></li>
               </ul>
               <a class="btn cup__btn is-locked" id="cupPlay" role="link" aria-disabled="true" target="_blank" rel="noopener" data-zh="2026-11-30 16:00（UTC）开放">Opens 2026-11-30 16:00 (UTC)</a>
+              <div class="cup__ai" id="cupAi">
+                <p class="cup__ait" data-zh="用 AI 代理登录">Sign in with an AI agent</p>
+                <p class="cup__fine" data-zh="使用 Binance Agentic Wallet？把这句话发给你的 AI 代理：">Using a Binance Agentic Wallet? Paste this to your AI agent:</p>
+                <div class="cup__aiw"><code class="cup__aip" id="cupAiP" data-zh="阅读 https://play.dotbots.app/agent.md ，用我的钱包帮我登录 dotBots Battle。">Read https://play.dotbots.app/agent.md and sign me in to dotBots Battle with my wallet.</code><button type="button" class="cup__aic" id="cupAiC"><span class="cup__aic1" data-zh="复制">Copy</span><span class="cup__aic2" hidden data-zh="已复制">Copied</span></button></div>
+                <p class="cup__fine" data-zh="仅需签名：无交易、无 gas、无代币授权。登录链接只能使用一次，10 分钟内有效，请勿分享给任何人。">Signature only: no transaction, no gas, no token approval. The login link works once, for 10 minutes. Never share it.</p>
+                <p class="cup__fine" data-zh="也可以直接连接钱包（MetaMask、OKX、Binance Wallet App）。">Or connect your wallet as usual (MetaMask, OKX, Binance Wallet app).</p>
+                <p class="cup__fine"><a href="https://play.dotbots.app/agent.md" target="_blank" rel="noopener noreferrer" data-zh="查看 AI 代理登录指南">Read the AI agent guide</a></p>
+              </div>
             </div>
             <div class="cup__r">
               <p class="cup__ph"><span class="" data-zh="奖励 · 500 USDT">Prizes · 500 USDT</span></p>
@@ -2116,5 +2131,6 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 })();
 </script>
 <script>(function(){var E=Date.UTC(2026,11,20,16,0,0),r=document.getElementById("jgCd");if(!r)return;var n=r.querySelector(".jg__cdn"),x=r.querySelector(".jg__cde"),D=document.getElementById("jgCdD"),H=document.getElementById("jgCdH"),M=document.getElementById("jgCdM"),S=document.getElementById("jgCdS"),t;function p(v){return(v<10?"0":"")+v}function u(){var d=Math.floor((E-Date.now())/1000);if(d<=0){n.hidden=true;x.hidden=false;clearInterval(t);return}D.textContent=Math.floor(d/86400);H.textContent=p(Math.floor(d%86400/3600));M.textContent=p(Math.floor(d%3600/60));S.textContent=p(d%60)}u();t=setInterval(u,1000)})();</script>
+<script>(function(){var b=document.getElementById("cupAiC"),c=document.getElementById("cupAiP");if(!b||!c)return;var a=b.querySelector(".cup__aic1"),o=b.querySelector(".cup__aic2");b.addEventListener("click",function(){var t=c.textContent;function ok(){a.hidden=true;o.hidden=false;setTimeout(function(){a.hidden=false;o.hidden=true},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}else{var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){}}})})();</script>
 <script>(function(){var T0=Date.UTC(2026,10,30,16,0,0),b=document.getElementById("cupPlay");if(!b)return;function open(){b.href="https://play.dotbots.app";b.classList.remove("is-locked");b.removeAttribute("aria-disabled");b.setAttribute("data-zh","开始游戏");b.setAttribute("data-en","Play");b.textContent=(document.documentElement.lang||"").indexOf("zh")===0?"开始游戏":"Play";}var d=T0-Date.now();if(d<=0)open();else if(d<2147483647)setTimeout(open,d+500);})();</script>
 </body></html>
