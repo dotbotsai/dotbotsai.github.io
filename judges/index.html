@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Check dotBots in 3 minutes · dotBots</title>
+<meta name="description" content="Verify dotBots yourself: contracts, the Agent ID check, MCP, agent sign-in, a replay with a seed check, and the game."/>
+<style>
+:root{--bg:#0b0d12;--card:#141821;--line:#262c3a;--text:#e9edf5;--dim:#9aa4b8;--acc:#6FCD7A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:18px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}.lead{color:var(--dim);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}.n{color:var(--acc);font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}td:first-child{color:var(--dim);white-space:nowrap;padding-left:0}
+ul,ol{margin:6px 0;padding-left:20px}li{margin:4px 0}
+pre{white-space:pre;overflow:auto;background:#0e1117;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0}
+.small{color:var(--dim);font-size:14px}footer{margin-top:28px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#FDF0CF"/><text x="9" y="27" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="25" fill="#1f1f1f">d</text><circle cx="27" cy="25" r="3.4" fill="#6FCD7A"/></svg><span>dotBots</span></a></header>
+<h1>Check dotBots in 3 minutes</h1>
+<p class="lead">Everything below is public. Check it on chain and on the live game; you need no account and no keys.</p>
+
+<section class="card"><h2><span class="n">1</span>Contracts on BNB Smart Chain</h2>
+<table>
+<tr><td>dotBots NFT (V3.2)</td><td><a class="mono" href="https://bscscan.com/address/0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69#code" target="_blank" rel="noopener">0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69</a></td></tr>
+<tr><td>Items v1.5</td><td><a class="mono" href="https://bscscan.com/address/0x6B45726A63587dd419C66B0f7581815aeeAdf5cc#code" target="_blank" rel="noopener">0x6B45726A63587dd419C66B0f7581815aeeAdf5cc</a></td></tr>
+<tr><td>Market v2</td><td><a class="mono" href="https://bscscan.com/address/0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3#code" target="_blank" rel="noopener">0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3</a></td></tr>
+<tr><td>Agent ID registry</td><td><span class="mono">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</span></td></tr>
+</table>
+<p class="small">All three contracts are source-verified on BscScan and Sourcify. Source: <a href="https://github.com/dotbotsai/dotbots-contracts" target="_blank" rel="noopener">github.com/dotbotsai/dotbots-contracts</a>.</p>
+<p>Where the Agent ID is checked: <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L124-L128" target="_blank" rel="noopener">mint()</a> and <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L338-L342" target="_blank" rel="noopener">claimGift()</a> both call <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L162-L167" target="_blank" rel="noopener">_freshHandle()</a>, which reads <span class="mono">registry.handleOf(wallet)</span> and reverts with <span class="mono">NoAgentId</span> if the wallet has no .ai Agent ID, or <span class="mono">HandleAlreadyUsed</span> if that Agent ID already has a bot. The registry address is fixed at deploy; read it yourself with <span class="mono">registry()</span> on the NFT contract.</p>
+</section>
+
+<section class="card"><h2><span class="n">2</span>Count the Agent IDs yourself</h2>
+<p>Read-only: <span class="mono">eth_call</span> on a public BNB Smart Chain RPC, no keys, Python 3 only. It reads the Agent ID name stored on every live bot. The function names come from <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol" target="_blank" rel="noopener">src/DotBots.sol</a> in the public repo. It counts every live bot that carries an Agent ID name, including bots minted with the team&#x27;s own Agent IDs, so it is not a count of outside wallets. Run it (about one minute):</p>
+<pre>curl -sO https://dotbots.app/judges/count.py &amp;&amp; python3 count.py</pre>
+<p class="small">The full script, so you can read it before you run it:</p>
+<pre># Count .ai Agent IDs used on dotBots V3.2 (BNB Smart Chain). Read-only eth_call, public RPC, no keys, Python 3 standard library.
+import json,time,urllib.request
+# Selectors from src/DotBots.sol: handleOfToken(uint256)=0xb621b266, totalMinted()=0xa2309ff8, fusions()=0xb6922455
+RPC=&quot;https://bsc-dataseed.bnbchain.org&quot;; C=&quot;0x4123F0f5ca048780C0c91aBC0c7ac12c77a0bF69&quot;
+def call(i):
+    b={&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:i,&quot;method&quot;:&quot;eth_call&quot;,&quot;params&quot;:[{&quot;to&quot;:C,&quot;data&quot;:&quot;0xb621b266&quot;+format(i,&quot;064x&quot;)},&quot;latest&quot;]}
+    for _ in range(5):
+        try:
+            x=json.load(urllib.request.urlopen(urllib.request.Request(RPC,json.dumps(b).encode(),{&quot;content-type&quot;:&quot;application/json&quot;}),timeout=30))
+            if &quot;result&quot; in x: return x[&quot;result&quot;]
+            if &quot;revert&quot; in json.dumps(x).lower() or x.get(&quot;error&quot;,{}).get(&quot;code&quot;)==3: return &quot;0x&quot;
+        except Exception: pass
+        time.sleep(1)
+    raise SystemExit(&quot;RPC busy, run again&quot;)
+def read(sel):
+    b={&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:0,&quot;method&quot;:&quot;eth_call&quot;,&quot;params&quot;:[{&quot;to&quot;:C,&quot;data&quot;:sel},&quot;latest&quot;]}
+    return int(json.load(urllib.request.urlopen(urllib.request.Request(RPC,json.dumps(b).encode(),{&quot;content-type&quot;:&quot;application/json&quot;}),timeout=30))[&quot;result&quot;],16)
+def total():  # highest token id = totalMinted() + fusions()
+    return read(&quot;0xa2309ff8&quot;)+read(&quot;0xb6922455&quot;)
+names=set()
+for i in range(1,total()+1):
+    h=call(i)
+    if len(h)&lt;=130: continue
+    n=int(h[66:130],16)
+    if n: names.add(bytes.fromhex(h[130:130+2*n]).decode())
+print(len(names), &quot;Agent ID names on live dotBots (each .ai Agent ID can mint or claim once; bots burned in fusion are not counted)&quot;)
+print(&quot;This includes bots minted with the team&#x27;s own Agent IDs, so it is not a count of outside wallets.&quot;)
+</pre>
+<p><strong>What the count shows.</strong> 66 bots carry a .ai name. 34 outside wallets held one before the hackathon started (Nov 18, 2026, 08:00 UTC). Since then, 30 more outside wallets received one. 2 sit in team wallets.</p>
+</section>
+
+<section class="card"><h2><span class="n">3</span>Connect the MCP server</h2>
+<p>Endpoint (MCP Streamable HTTP, JSON-RPC over POST): <a class="mono" href="https://play.dotbots.app/mcp" target="_blank" rel="noopener">https://play.dotbots.app/mcp</a></p>
+<p>Tools live now:</p>
+<ul>
+<li><span class="mono">bots_of_wallet</span>: dotBots held by a wallet, with traits</li>
+<li><span class="mono">bot_stats</span>: one bot's traits, rarity rank and Holder League record</li>
+<li><span class="mono">league_board</span>: the Holder League board</li>
+<li><span class="mono">shop_items</span>: Shop items, USD prices and accepted tokens (BNB, USDT, USDC)</li>
+<li><span class="mono">game_rules</span>: daily limits and timing</li>
+<li><span class="mono">prepare_shop_buy</span>: prepares a Shop buy</li>
+</ul>
+<p>The first five are read-only. <span class="mono">prepare_shop_buy</span> returns an unsigned transaction only: the server never signs or sends anything, and the owner signs in their own wallet. With USDT or USDC, the approval is for exactly the price, never more.</p>
+<pre>curl -s -X POST https://play.dotbots.app/mcp \
+  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</pre>
+</section>
+
+<section class="card"><h2><span class="n">4</span>Sign in with an AI agent</h2>
+<p>Give your agent this guide: <a class="mono" href="https://play.dotbots.app/agent.md" target="_blank" rel="noopener">https://play.dotbots.app/agent.md</a>. It signs an EIP-712 message with the owner's wallet: a signature only, no transaction, no gas, no token approval. The owner gets a one-time login link that works for 10 minutes.</p>
+</section>
+
+<section class="card"><h2><span class="n">5</span>Watch a replay and check its seed</h2>
+<p>Replay: <a class="mono" href="https://play.dotbots.app/watch/TYUno1rlczlMATde" target="_blank" rel="noopener">https://play.dotbots.app/watch/TYUno1rlczlMATde</a></p>
+<ol>
+<li>When the match starts, the server stores only a commit: <span class="mono">sha256(matchId:seed:salt)</span>.</li>
+<li>After the match, the replay shows the revealed seed and salt.</li>
+<li>Anyone can recompute the hash and compare it with the commit; the page shows "Seed check: OK" when they match.</li>
+<li>The page also re-runs the fight engine from the seed and checks it gives the same turn log.</li>
+</ol>
+</section>
+
+<section class="card"><h2><span class="n">6</span>Play</h2>
+<p><a class="mono" href="https://play.dotbots.app/play" target="_blank" rel="noopener">https://play.dotbots.app/play</a></p>
+</section>
+
+<footer>dotBots is an independent project built on BNB Chain. Every transaction is signed in your own wallet. <a href="/">dotbots.app</a></footer>
+</main>
+</body>
+</html>
