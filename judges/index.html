@@ -35,7 +35,7 @@ pre{white-space:pre;overflow:auto;background:#0e1117;border:1px solid var(--line
 <tr><td>Market v2</td><td><a class="mono" href="https://bscscan.com/address/0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3#code" target="_blank" rel="noopener">0x8F9ca488C7684CDc96D8499ca73479Dd72EA9Ac3</a></td></tr>
 <tr><td>Agent ID registry</td><td><span class="mono">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</span></td></tr>
 </table>
-<p class="small">All three contracts are source-verified on BscScan and Sourcify. Source: <a href="https://github.com/dotbotsai/dotbots-contracts" target="_blank" rel="noopener">github.com/dotbotsai/dotbots-contracts</a>.</p>
+<p class="small">The three dotBots contracts (NFT, Items, Market) are source-verified on BscScan and Sourcify. Source: <a href="https://github.com/dotbotsai/dotbots-contracts" target="_blank" rel="noopener">github.com/dotbotsai/dotbots-contracts</a>.</p>
 <p>Where the Agent ID is checked: <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L124-L128" target="_blank" rel="noopener">mint()</a> and <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L338-L342" target="_blank" rel="noopener">claimGift()</a> both call <a href="https://github.com/dotbotsai/dotbots-contracts/blob/main/src/DotBots.sol#L162-L167" target="_blank" rel="noopener">_freshHandle()</a>, which reads <span class="mono">registry.handleOf(wallet)</span> and reverts with <span class="mono">NoAgentId</span> if the wallet has no .ai Agent ID, or <span class="mono">HandleAlreadyUsed</span> if that Agent ID already has a bot. The registry address is fixed at deploy; read it yourself with <span class="mono">registry()</span> on the NFT contract.</p>
 </section>
 
@@ -75,12 +75,12 @@ print(&quot;This includes bots minted with the team&#x27;s own Agent IDs, so it 
 </section>
 
 <section class="card"><h2><span class="n">3</span>Connect the MCP server</h2>
-<p>Endpoint (MCP Streamable HTTP, JSON-RPC over POST): <a class="mono" href="https://play.dotbots.app/mcp" target="_blank" rel="noopener">https://play.dotbots.app/mcp</a></p>
+<p>Endpoint (MCP Streamable HTTP, JSON-RPC over POST): <code class="mono">https://play.dotbots.app/mcp</code> (POST only, not a web page; see the curl example below)</p>
 <p>Tools live now:</p>
 <ul>
 <li><span class="mono">bots_of_wallet</span>: dotBots held by a wallet, with traits</li>
-<li><span class="mono">bot_stats</span>: one bot's traits, rarity rank and Holder League record</li>
-<li><span class="mono">league_board</span>: the Holder League board</li>
+<li><span class="mono">bot_stats</span>: one bot's traits, rarity rank and League record</li>
+<li><span class="mono">league_board</span>: the League board</li>
 <li><span class="mono">shop_items</span>: Shop items, USD prices and accepted tokens (BNB, USDT, USDC)</li>
 <li><span class="mono">game_rules</span>: daily limits and timing</li>
 <li><span class="mono">prepare_shop_buy</span>: prepares a Shop buy</li>
