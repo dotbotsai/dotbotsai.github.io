@@ -832,6 +832,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 .cup__rules li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.06); font-size: 15px; line-height: 1.35; color: #f6eadb; min-width: 0; }
 .cup__ri { flex: none; display: grid; color: #ffb347; }
 .cup__btn { margin-top: 16px; background: #ffc94a; color: #2a1a0c; font-weight: 700; }
+.links .cup__btn { margin-top: 0; }
 .cup__btn.is-locked { background: #4a3a22; color: #cbb98f; cursor: not-allowed; pointer-events: none; }
 .cup__btn.is-locked::after { content: none !important; }
 .cup__r { padding: 18px; border-radius: 20px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,190,110,.22); display: flex; flex-direction: column; min-width: 0; }
@@ -1292,16 +1293,16 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 
         <section class="section" id="soon" data-nav="Battle" data-nav-zh="对战">
           <div class="head">
-            <p class="head__eyebrow" data-zh="机器人对战（测试网）">Bot Battle (testnet)</p>
-            <h2 data-zh="测试网：2026 年 11 月 16–30 日">Testnet: Nov 16–30, 2026</h2>
+            <p class="head__eyebrow" data-zh="机器人对战">Bot Battle</p>
+            <h2 data-zh="自 &lt;span style=&quot;white-space:nowrap&quot;&gt;2026 年 11 月 30 日&lt;/span&gt;起在 BNB 链上线">Live on BNB Chain since Nov 30, 2026</h2>
           </div>
-          <div class="cards cards--half">
+          <div class="cards">
             <div>
-              <div class="x-soon x-vid" id="bbVid"><button class="x-vid__play" type="button" id="bbPlay" aria-label="Play"><img src="battle/poster.jpg?v=20261113r3" alt="Bot Battle (testnet) real match" loading="lazy" width="960" height="540"/><span class="x-vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><div class="x-vid__end" id="bbEnd" hidden=""><p class="x-vid__t" data-zh="机器人对战（测试网）">Bot Battle (testnet)</p><p class="x-vid__d" data-zh="测试网：2026 年 11 月 16–30 日">Testnet: Nov 16–30, 2026</p><button class="btn" type="button" id="bbAgain" data-zh="再看一次">Watch again</button></div></div>
-              <h3 data-zh="机器人对战（测试网）">Bot Battle (testnet)</h3>
+              <div class="x-soon x-vid" id="bbVid"><button class="x-vid__play" type="button" id="bbPlay" aria-label="Play"><img src="battle/live-poster.jpg?v=20261206" alt="Bot Battle real match on BNB Chain" loading="lazy" width="960" height="540"/><span class="x-vid__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><div class="x-vid__end" id="bbEnd" hidden=""><p class="x-vid__t" data-zh="机器人对战">Bot Battle</p><p class="x-vid__d" data-zh="自 2026 年 11 月 30 日起在 BNB 链上线">Live on BNB Chain since Nov 30, 2026</p><button class="btn" type="button" id="bbAgain" data-zh="再看一次">Watch again</button></div></div>
+              <h3 data-zh="机器人对战">Bot Battle</h3>
               <p class="chip" data-zh="观看真实对战">Watch a real match</p>
               <p data-zh="用机器人的链上属性与其他机器人对战。">Pit your bot against others using its on-chain traits.</p>
-              <div class="links"><a class="btn" href="https://x.com/dotBots_ai" target="_blank" rel="noopener" data-zh="在 X 关注 @dotBots_ai">Follow @dotBots_ai on X</a></div>
+              <div class="links"><a class="btn cup__btn" href="https://play.dotbots.app/play" target="_blank" rel="noopener" data-zh="立即对战">Play now</a><a class="btn" href="https://x.com/dotBots_ai" target="_blank" rel="noopener" data-zh="在 X 关注 @dotBots_ai">Follow @dotBots_ai on X</a></div>
             </div>
           </div>
         </section>
@@ -2110,7 +2111,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
   function start() {
     if (!v) {
       v = document.createElement("video");
-      v.src = "battle/battle-match.mp4?v=20261113r3"; v.playsInline = true; v.setAttribute("playsinline", ""); v.controls = true; v.preload = "auto";
+      v.src = "battle/live-match.mp4?v=20261206"; v.playsInline = true; v.setAttribute("playsinline", ""); v.controls = true; v.preload = "auto";
       v.addEventListener("ended", function () { v.controls = false; end.hidden = false; });
       box.insertBefore(v, end); play.hidden = true; play.style.display = "none";
     }
