@@ -8,7 +8,7 @@
 
   /* whole text, exact */
   var D = {
-    "Market": "市场", "Testnet": "测试网", "Market v2": "市场 v2", "Cart": "购物车", "Connect wallet": "连接钱包",
+    "Market": "市场", "Home": "首页", "Terms": "条款", "Privacy": "隐私", "Testnet": "测试网", "Market v2": "市场 v2", "Cart": "购物车", "Connect wallet": "连接钱包",
     "Search": "搜索", "Search bots": "搜索机器人", "Search by bot #": "按机器人编号搜索",
     "Reading chain…": "正在读取链上数据…", "Switch to light mode": "切换到浅色模式", "Switch to dark mode": "切换到深色模式",
     "no real value": "无真实价值",
